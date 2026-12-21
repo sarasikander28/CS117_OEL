@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Lab Help Desk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="badge">Campus Computing Support</p>
+      <h1>IT Lab Help Desk</h1>
+      <p class="subtitle">
+        Quick support for lab workstations, printers, network access, and software issues.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>How to Report a Problem</h2>
+      <ol>
+        <li><strong>Note the Device ID:</strong> Check the sticker on the monitor, tower, or printer (for example, <code>D201</code>–<code>D206</code>).</li>
+        <li><strong>Record what happened:</strong> Write down any error message, time of failure, and whether the issue affects one workstation or the whole lab.</li>
+        <li><strong>Check basic cables:</strong> Confirm power, Ethernet, and display cables are seated firmly before escalating.</li>
+        <li><strong>Submit a ticket:</strong> Email <code>helpdesk@lab.local</code> or notify the lab attendant at the front desk with your Device ID and priority level.</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Hours &amp; Response</h3>
+        <p>Monday–Friday, 08:00–20:00. Hardware repairs are logged in the device inventory database.</p>
+      </article>
+      <article class="card">
+        <h3>Network Diagnostics Test</h3>
+        <p>Use the button below during your DevTools Network tab exercise to intentionally trigger a missing resource (404) after verifying a 200 stylesheet load.</p>
+        <button id="test-404-btn" type="button">Trigger Missing Resource (404)</button>
+        <p id="test-status" class="status" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>IT Lab Operations &bull; Served locally via <code>python -m http.server 8000</code></small>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("test-404-btn");
+    const statusEl = document.getElementById("test-status");
+    btn.addEventListener("click", async () => {
+      statusEl.textContent = "Requesting missing-icon.png...";
+      try {
+        const res = await fetch("missing-icon.png");
+        statusEl.textContent = `Response status: ${res.status} (${res.statusText})`;
+      } catch (err) {
+        statusEl.textContent = `Request error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
