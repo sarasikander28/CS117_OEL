@@ -1,4 +1,5 @@
 """Backup Estimator CLI tool with input validation, fit check, and low-space warning."""
+# Feature: backup copies multiplier and low-space warning (< 15% free storage)
 
 
 def prompt_positive_float(prompt: str) -> float:
